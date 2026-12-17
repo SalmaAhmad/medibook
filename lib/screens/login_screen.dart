@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Icon(Icons.add_circle, size: 120, color: Colors.blue.shade700),
+            Icon(Icons.local_hospital, size: 120, color: Colors.blue.shade700),
             Text('MediBook', style: Theme.of(context).textTheme.headlineMedium),
             Text(
               'Student Id: 22P0222',
@@ -120,7 +120,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Sign in'),
+                    child: const Text(
+                      'Sign in',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton(
@@ -135,7 +138,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Create account'),
+                    child: const Text(
+                      'Create account',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                   if (_error != null)
                     Text(
