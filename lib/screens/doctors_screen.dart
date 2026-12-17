@@ -5,7 +5,9 @@ import '../contract/service_scope.dart';
 import '../models/doctor.dart';
 import 'appointments_screen.dart';
 import 'booking_screen.dart';
+import 'login_screen.dart';
 
+//stateful because of api list
 class DoctorsScreen extends StatefulWidget {
   const DoctorsScreen({super.key});
 
@@ -34,7 +36,12 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
 
   Future<void> _logout() async {
     await ServiceScope.of(context).auth.signOut();
-    if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+
+    if (!mounted) return;
+
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
   }
 
   @override
@@ -43,6 +50,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Hello, ${auth.currentEmail ?? ''}', key: K.greeting),
+        backgroundColor: const Color(0xFF00897B),
         actions: [
           IconButton(
             key: K.openAppointments,
@@ -65,10 +73,16 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
               child: CircularProgressIndicator(key: K.doctorsLoading),
             )
           : ListView(
+              padding: const EdgeInsets.all(16),
               children: _doctors!
                   .map(
                     (doctor) => Card(
                       key: K.doctorCard(doctor.id),
+                      color: Colors.white,
+                      margin: const EdgeInsets.only(bottom: 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       child: InkWell(
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
@@ -80,8 +94,20 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                           ),
                         ),
                         child: ListTile(
-                          title: Text(doctor.name),
-                          subtitle: Text('${doctor.city}\n${doctor.phone}'),
+                          title: Text(
+                            doctor.name,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          subtitle: Text(
+                            '${doctor.city}\n${doctor.phone}',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF757575),
+                            ),
+                          ),
                         ),
                       ),
                     ),

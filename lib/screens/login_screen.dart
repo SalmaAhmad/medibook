@@ -42,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
       // automatic navigation
       //mounted checks that the screen is still active
       if (!mounted) return;
+      //push repplacement 3ashan ma3rafsh arga3 lel login
 
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const DoctorsScreen()),
