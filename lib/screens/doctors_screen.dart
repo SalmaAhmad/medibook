@@ -26,9 +26,10 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   }
 
   Future<void> _load() async {
+    if (_error != null) setState(() => _error = null);
     try {
-      // await Future.delayed(const Duration(seconds: 5));
-      // if (!mounted) return;
+      await Future.delayed(const Duration(seconds: 5));
+      if (!mounted) return;
       final doctors = await ServiceScope.of(context).api.fetchDoctors();
       if (mounted) setState(() => _doctors = doctors);
     } catch (e) {
@@ -69,7 +70,29 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
         ],
       ),
       body: _error != null
-          ? Text(key: K.doctorsError, 'Failed to load doctors')
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('Failed to load doctors', key: K.doctorsError),
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: _load,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 48),
+                        fixedSize: const Size.fromHeight(48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            )
           : _doctors == null
           ? const Center(
               child: CircularProgressIndicator(key: K.doctorsLoading),
