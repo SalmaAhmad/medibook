@@ -4,7 +4,9 @@ import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../models/appointment.dart';
 import '../utils/validators.dart';
+import 'appointments_screen.dart';
 
+//parameters passed in constructor
 class BookingScreen extends StatefulWidget {
   const BookingScreen({
     super.key,
@@ -64,6 +66,7 @@ class _BookingScreenState extends State<BookingScreen> {
   Future<void> _confirm() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final scope = ServiceScope.of(context);
+    //insert the appointment into the local db
     await scope.store.insert(
       Appointment(
         doctorId: widget.doctorId,
@@ -75,7 +78,14 @@ class _BookingScreenState extends State<BookingScreen> {
         userEmail: scope.auth.currentEmail ?? '',
       ),
     );
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Booking saved')));
+
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const AppointmentsScreen()),
+      );
+    }
   }
 
   @override

@@ -28,8 +28,8 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   Future<void> _load() async {
     if (_error != null) setState(() => _error = null);
     try {
-      await Future.delayed(const Duration(seconds: 5));
-      if (!mounted) return;
+      // await Future.delayed(const Duration(seconds: 5));
+      // if (!mounted) return;
       final doctors = await ServiceScope.of(context).api.fetchDoctors();
       if (mounted) setState(() => _doctors = doctors);
     } catch (e) {

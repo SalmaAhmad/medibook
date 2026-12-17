@@ -31,7 +31,7 @@ String? validateDate(String? value) {
   }
 
   final date = value.trim();
-  if (!RegExp(r'^\\d{4}-\\d{2}-\\d{2}$').hasMatch(date)) {
+  if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date)) {
     return 'Choose a valid date';
   }
 
