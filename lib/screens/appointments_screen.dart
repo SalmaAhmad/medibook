@@ -26,8 +26,15 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   Future<void> _load() async {
     final scope = ServiceScope.of(context);
+    final userEmail = scope.auth.currentEmail;
     final appointments = await scope.store.getAll();
-    if (mounted) setState(() => _appointments = appointments);
+    if (mounted) {
+      setState(
+        () => _appointments = appointments
+            .where((appointment) => appointment.userEmail == userEmail)
+            .toList(),
+      );
+    }
   }
 
   Future<void> _delete(Appointment appointment) async {
