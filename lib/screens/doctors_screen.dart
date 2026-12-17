@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
+import '../theme.dart';
 import '../models/doctor.dart';
 import 'appointments_screen.dart';
 import 'booking_screen.dart';
@@ -53,7 +54,6 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Hello, ${auth.currentEmail ?? ''}', key: K.greeting),
-        backgroundColor: const Color(0xFF00897B),
         actions: [
           IconButton(
             key: K.openAppointments,
@@ -76,18 +76,15 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Failed to load doctors', key: K.doctorsError),
-                    const SizedBox(height: 12),
                     ElevatedButton(
                       onPressed: _load,
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(double.infinity, 48),
-                        fixedSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
                       child: const Text('Retry'),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Failed to load doctors',
+                      key: K.doctorsError,
+                      style: TextStyle(color: Colors.red),
                     ),
                   ],
                 ),
@@ -97,47 +94,33 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           ? const Center(
               child: CircularProgressIndicator(key: K.doctorsLoading),
             )
-          : ListView(
+          : ListView.separated(
               padding: const EdgeInsets.all(16),
-              children: _doctors!
-                  .map(
-                    (doctor) => Card(
-                      key: K.doctorCard(doctor.id),
-                      color: Colors.white,
-                      margin: const EdgeInsets.only(bottom: 8),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: InkWell(
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => BookingScreen(
-                              doctorId: doctor.id,
-                              doctorName: doctor.name,
-                              city: doctor.city,
-                            ),
-                          ),
-                        ),
-                        child: ListTile(
-                          title: Text(
-                            doctor.name,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          subtitle: Text(
-                            '${doctor.city}\n${doctor.phone}',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              color: Color(0xFF757575),
-                            ),
-                          ),
+              itemCount: _doctors!.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              itemBuilder: (context, index) {
+                final doctor = _doctors![index];
+                return Card(
+                  key: K.doctorCard(doctor.id),
+                  child: InkWell(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => BookingScreen(
+                          doctorId: doctor.id,
+                          doctorName: doctor.name,
+                          city: doctor.city,
                         ),
                       ),
                     ),
-                  )
-                  .toList(),
+                    child: ListTile(
+                      leading: const DoctorAvatar(),
+                      isThreeLine: true,
+                      title: Text(doctor.name),
+                      subtitle: Text('${doctor.city}\n${doctor.phone}'),
+                    ),
+                  ),
+                );
+              },
             ),
     );
   }

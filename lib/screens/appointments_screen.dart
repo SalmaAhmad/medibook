@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
+import '../theme.dart';
 import '../models/appointment.dart';
 
 class AppointmentsScreen extends StatefulWidget {
@@ -64,35 +65,41 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appointments = _appointments
+        ?.where((appointment) => appointment.id != null)
+        .toList();
     return Scaffold(
       appBar: AppBar(title: const Text('My appointments')),
-      body: _appointments == null
+      body: appointments == null
           ? const Center(child: CircularProgressIndicator())
-          : _appointments!.isEmpty
+          : appointments.isEmpty
           ? const Center(
               child: Text('No bookings yet.', key: K.emptyAppointments),
             )
-          : ListView(
-              children: _appointments!
-                  .where((appointment) => appointment.id != null)
-                  .map(
-                    (appointment) => Card(
-                      key: K.appointmentCard(appointment.id!),
-                      child: ListTile(
-                        title: Text(appointment.doctorName),
-                        subtitle: Text(
-                          '${appointment.patientName}\n'
-                          '${appointment.date} ${appointment.time}',
-                        ),
-                        trailing: IconButton(
-                          key: K.appointmentDelete(appointment.id!),
-                          icon: const Icon(Icons.delete),
-                          onPressed: () => _delete(appointment),
-                        ),
-                      ),
+          : ListView.separated(
+              padding: const EdgeInsets.all(16),
+              itemCount: appointments.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              itemBuilder: (context, index) {
+                final appointment = appointments[index];
+                return Card(
+                  key: K.appointmentCard(appointment.id!),
+                  child: ListTile(
+                    leading: const DoctorAvatar(),
+                    isThreeLine: true,
+                    title: Text(appointment.doctorName),
+                    subtitle: Text(
+                      '${appointment.patientName}\n'
+                      '${appointment.date} ${appointment.time}',
                     ),
-                  )
-                  .toList(),
+                    trailing: IconButton(
+                      key: K.appointmentDelete(appointment.id!),
+                      icon: const Icon(Icons.delete),
+                      onPressed: () => _delete(appointment),
+                    ),
+                  ),
+                );
+              },
             ),
     );
   }

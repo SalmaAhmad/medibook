@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
+import '../theme.dart';
 import '../models/appointment.dart';
 import '../utils/validators.dart';
 import 'appointments_screen.dart';
@@ -100,6 +101,7 @@ class _BookingScreenState extends State<BookingScreen> {
             Card(
               key: K.bookingDoctorCard,
               child: ListTile(
+                leading: const DoctorAvatar(),
                 title: Text(widget.doctorName),
                 subtitle: Text(widget.city),
               ),

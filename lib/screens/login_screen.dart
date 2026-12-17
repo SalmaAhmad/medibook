@@ -55,15 +55,16 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('MediBook'),
-        backgroundColor: const Color(0xFF00897B),
-      ),
-      body: Padding(
+      appBar: AppBar(title: const Text('MediBook')),
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Icon(Icons.local_hospital, size: 120, color: Colors.blue.shade700),
+            Icon(
+              Icons.local_hospital,
+              size: 120,
+              color: Theme.of(context).colorScheme.primary,
+            ),
             Text('MediBook', style: Theme.of(context).textTheme.headlineMedium),
             Text(
               'Student Id: 22P0222',
@@ -78,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       radius: const Radius.circular(12),
                       dashPattern: [8, 4],
                       strokeWidth: 1.5,
-                      color: Colors.blue,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     child: TextField(
                       key: K.email,
@@ -96,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       radius: const Radius.circular(12),
                       dashPattern: [8, 4],
                       strokeWidth: 1.5,
-                      color: Colors.blue,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     child: TextField(
                       key: K.password,
@@ -113,43 +114,22 @@ class _LoginScreenState extends State<LoginScreen> {
                   ElevatedButton(
                     key: K.signIn,
                     onPressed: () => _submit(false),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00897B),
-                      fixedSize: const Size.fromHeight(48),
-                      minimumSize: const Size(double.infinity, 48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text(
-                      'Sign in',
-                      style: TextStyle(color: Colors.white),
-                    ),
+                    child: const Text('Sign in'),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton(
                     key: K.register,
                     onPressed: () => _submit(true),
-
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00897B),
-                      fixedSize: const Size.fromHeight(48),
-                      minimumSize: const Size(double.infinity, 48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text(
-                      'Create account',
-                      style: TextStyle(color: Colors.white),
-                    ),
+                    child: const Text('Create account'),
                   ),
-                  if (_error != null)
+                  if (_error != null) ...[
+                    const SizedBox(height: 8),
                     Text(
                       key: K.loginError,
                       _error!,
                       style: const TextStyle(color: Colors.red),
                     ),
+                  ],
                 ],
               ),
             ),
