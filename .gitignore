@@ -46,3 +46,34 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Work journal
+.worklog/
+
+# Environment and local secrets
+.env
+.env.*
+*.env
+
+# VS Code local state
+.vscode/*
+!.vscode/extensions.json
+
+# Flutter and package generated files
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+flutter_*.png
+generated_plugin_registrant.*
+
+# Logs and local databases
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Local Firebase configuration (generate with flutterfire configure)
+/android/app/google-services.json
+/lib/firebase_options.dart
+/firebase.json
+**/GoogleService-Info.plist

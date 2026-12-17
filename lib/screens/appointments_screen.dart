@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+
+import '../contract/keys.dart';
+import '../contract/service_scope.dart';
+import '../models/appointment.dart';
+
+class AppointmentsScreen extends StatefulWidget {
+  const AppointmentsScreen({super.key});
+
+  @override
+  State<AppointmentsScreen> createState() => _AppointmentsScreenState();
+}
+
+class AppoiintmentsScreen extends AppointmentsScreen {
+  const AppoiintmentsScreen({super.key});
+}
+
+class _AppointmentsScreenState extends State<AppointmentsScreen> {
+  List<Appointment>? _appointments;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final scope = ServiceScope.of(context);
+    final appointments = await scope.store.getAll();
+    if (mounted) setState(() => _appointments = appointments);
+  }
+
+  Future<void> _delete(Appointment appointment) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete booking'),
+        actions: [
+          TextButton(
+            key: K.cancelDelete,
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: K.confirmDelete,
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && appointment.id != null) {
+      await ServiceScope.of(context).store.delete(appointment.id!);
+      await _load();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My appointments')),
+      body: _appointments == null
+          ? const Center(child: CircularProgressIndicator())
+          : _appointments!.isEmpty
+          ? const Center(
+              child: Text('No bookings yet.', key: K.emptyAppointments),
+            )
+          : ListView(
+              children: _appointments!
+                  .where((appointment) => appointment.id != null)
+                  .map(
+                    (appointment) => Card(
+                      key: K.appointmentCard(appointment.id!),
+                      child: ListTile(
+                        title: Text(appointment.doctorName),
+                        subtitle: Text(
+                          '${appointment.patientName}\n'
+                          '${appointment.date} ${appointment.time}',
+                        ),
+                        trailing: IconButton(
+                          key: K.appointmentDelete(appointment.id!),
+                          icon: const Icon(Icons.delete),
+                          onPressed: () => _delete(appointment),
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+    );
+  }
+}
